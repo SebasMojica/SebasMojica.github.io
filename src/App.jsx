@@ -9,6 +9,7 @@ const ProjectsOverviewPage = lazy(() => import('./components/ProjectsOverviewPag
 const SoftwareEngineeringProjectsPage = lazy(() => import('./components/SoftwareEngineeringProjectsPage.jsx'));
 const CybersecurityProjectsPage = lazy(() => import('./components/CybersecurityProjectsPage.jsx'));
 const AIProjectsPage = lazy(() => import('./components/AIProjectsPage.jsx'));
+const AISecurityProjectsPage = lazy(() => import('./components/AISecurityProjectsPage.jsx'));
 const ResumePage = lazy(() => import('./components/ResumePage.jsx'));
 
 function App() {
@@ -219,6 +220,7 @@ function App() {
               <Route path="/projects/software-engineering" element={<SoftwareEngineeringProjectsPage />} />
               <Route path="/projects/cybersecurity" element={<CybersecurityProjectsPage />} />
               <Route path="/projects/ai" element={<AIProjectsPage />} />
+              <Route path="/projects/ai-security" element={<AISecurityProjectsPage />} />
               <Route path="/resume" element={<ResumePage />} />
             </Routes>
           </Suspense>

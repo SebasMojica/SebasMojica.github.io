@@ -26,7 +26,7 @@ const AIProjectsPage = () => {
                 <h1 className="page-title">AI Projects</h1>
                 <p className="page-subtitle">
                   <DecryptedText 
-                    text="Applied computer vision and AI-enabled security workflows"
+                    text="Computer vision, classical ML, and applied InfoSec classifiers"
                     speed={60}
                     animateOn="view"
                     delay={500}
@@ -166,8 +166,188 @@ const AIProjectsPage = () => {
         </div>
       </section>
 
-      {/* Additional AI Projects */}
+      {/* Spam Dataset / Bayesian spam classification */}
+      <section className="project-section alt">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-lg-10 mx-auto" data-aos="fade-up">
+              <div className="project-content">
+                <div className="project-title-wrapper">
+                  <h2 className="project-title">
+                    <DecryptedText text="Spam Dataset & Bayesian Classification" animateOn="view" speed={75} />
+                  </h2>
+                  <span className="project-github-placeholder">(github link goes here)</span>
+                </div>
+
+                <h3>Overview</h3>
+                <p>
+                  Built and evaluated a Bayesian SMS spam classifier on the SMS Spam Collection dataset
+                  (5,574 ham/spam messages). The notebook covers dataset download, cleaning, exploration,
+                  and training a Multinomial Naive Bayes pipeline for text-based spam filtering.
+                </p>
+
+                <h3>Approach</h3>
+                <ul>
+                  <li>Loaded the public SMS Spam Collection corpus and inspected class balance, missing values, and duplicates</li>
+                  <li>Preprocessed messages with tokenization, stopword handling, and stemming helpers</li>
+                  <li>Vectorized text and trained a scikit-learn Naive Bayes classification pipeline</li>
+                </ul>
+
+                <h3>Key Takeaways</h3>
+                <ul>
+                  <li>Classical NLP pipelines remain strong baselines for spam and phishing-like triage</li>
+                  <li>Careful preprocessing and dataset hygiene matter as much as model choice</li>
+                </ul>
+
+                <div className="project-tech">
+                  <span className="tech-tag">Naive Bayes</span>
+                  <span className="tech-tag">NLTK</span>
+                  <span className="tech-tag">scikit-learn</span>
+                  <span className="tech-tag">SMS Spam Collection</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sentiment Analysis */}
       <section className="project-section">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-lg-10 mx-auto" data-aos="fade-up">
+              <div className="project-content">
+                <div className="project-title-wrapper">
+                  <h2 className="project-title">
+                    <DecryptedText text="Sentiment Analysis on IMDB Reviews" animateOn="view" speed={75} />
+                  </h2>
+                  <span className="project-github-placeholder">(github link goes here)</span>
+                </div>
+
+                <h3>Overview</h3>
+                <p>
+                  Trained a binary sentiment classifier on the IMDB movie review dataset (50,000 labeled reviews).
+                  The same bag-of-words / linear classifier pattern transfers to InfoSec text tasks such as
+                  content moderation and phishing-like triage.
+                </p>
+
+                <h3>Approach</h3>
+                <ul>
+                  <li>Verified balanced train/test splits and inspected HTML noise in raw reviews</li>
+                  <li>Vectorized raw text with TF-IDF (unigrams + bigrams) and classified with LinearSVC</li>
+                  <li>Tuned regularization with cross-validation and persisted a full sklearn Pipeline for inference</li>
+                </ul>
+
+                <h3>Results</h3>
+                <ul>
+                  <li>Targeted strong held-out accuracy (about 90%+ on the evaluation set used for validation)</li>
+                  <li>TF-IDF + LinearSVC outperformed an earlier Multinomial Naive Bayes + counts baseline</li>
+                </ul>
+
+                <div className="project-tech">
+                  <span className="tech-tag">TF-IDF</span>
+                  <span className="tech-tag">LinearSVC</span>
+                  <span className="tech-tag">GridSearchCV</span>
+                  <span className="tech-tag">IMDB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Malware Classification */}
+      <section className="project-section alt">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-lg-10 mx-auto" data-aos="fade-up">
+              <div className="project-content">
+                <div className="project-title-wrapper">
+                  <h2 className="project-title">
+                    <DecryptedText text="Malware Image Classification" animateOn="view" speed={75} />
+                  </h2>
+                  <span className="project-github-placeholder">(github link goes here)</span>
+                </div>
+
+                <h3>Overview</h3>
+                <p>
+                  Implemented malware family classification using the Malimg dataset: 9,339 grayscale images
+                  across 25 malware families, where each image encodes a Windows PE binary byte-for-byte as pixel intensity.
+                  Working from images avoids handling live malicious binaries directly.
+                </p>
+
+                <h3>Approach</h3>
+                <ul>
+                  <li>Explored class distribution across malware families and visual patterns in PE-byte images</li>
+                  <li>Trained an image-based ML classifier following the Malimg malware-image classification approach</li>
+                  <li>Used family-folder structure and grayscale PNG representations for supervised learning</li>
+                </ul>
+
+                <h3>Key Takeaways</h3>
+                <ul>
+                  <li>Binary structure can leave visible texture that ML models learn as family signatures</li>
+                  <li>Image-based malware workflows reduce operational risk during model development</li>
+                </ul>
+
+                <div className="project-tech">
+                  <span className="tech-tag">Malimg</span>
+                  <span className="tech-tag">Computer Vision</span>
+                  <span className="tech-tag">Malware Families</span>
+                  <span className="tech-tag">PyTorch / ML</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Network Anomaly Detection */}
+      <section className="project-section">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-lg-10 mx-auto" data-aos="fade-up">
+              <div className="project-content">
+                <div className="project-title-wrapper">
+                  <h2 className="project-title">
+                    <DecryptedText text="Network Anomaly Detection" animateOn="view" speed={75} />
+                  </h2>
+                  <span className="project-github-placeholder">(github link goes here)</span>
+                </div>
+
+                <h3>Overview</h3>
+                <p>
+                  Built a Random Forest classifier for network anomaly / intrusion detection on the NSL-KDD dataset.
+                  The notebook focuses on loading structured connection features, preprocessing, training an ensemble
+                  of decision trees, and evaluating detection performance.
+                </p>
+
+                <h3>Approach</h3>
+                <ul>
+                  <li>Mapped NSL-KDD columns for network statistics, protocol/service fields, and attack labels</li>
+                  <li>Preprocessed high-dimensional connection features for supervised anomaly classification</li>
+                  <li>Trained and evaluated a RandomForestClassifier with train/test splits and standard metrics</li>
+                </ul>
+
+                <h3>Key Takeaways</h3>
+                <ul>
+                  <li>Ensemble trees handle mixed categorical/numeric network features well for intrusion signals</li>
+                  <li>Feature hygiene and label mapping are critical before model comparison on NSL-KDD</li>
+                </ul>
+
+                <div className="project-tech">
+                  <span className="tech-tag">Random Forest</span>
+                  <span className="tech-tag">NSL-KDD</span>
+                  <span className="tech-tag">Anomaly Detection</span>
+                  <span className="tech-tag">scikit-learn</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Additional AI Projects */}
+      <section className="project-section alt">
         <div className="container-fluid">
           <div className="row">
             <div className="col-lg-10 mx-auto">
@@ -177,25 +357,23 @@ const AIProjectsPage = () => {
                 </div>
                 <h2 className="empty-state-title">Additional AI Work</h2>
                 <p className="empty-state-description">
-                  Beyond the CNN classifier, I also trained and fine-tuned a YOLO object detection model
+                  Beyond these notebooks, I also trained and fine-tuned a YOLO object detection model
                   for custom, real-time detection tasks in independent research from 2024 to 2025.
                 </p>
                 <p className="empty-state-note">
-                  I am currently expanding this work toward AI-assisted cybersecurity pipelines, including
-                  retrieval workflows for security-finding triage and contextual reporting.
+                  Related AI security / red-team work lives on the AI Security projects page.
                 </p>
                 <div className="project-tech">
                   <span className="tech-tag">YOLO</span>
                   <span className="tech-tag">Computer Vision</span>
                   <span className="tech-tag">Model Fine-Tuning</span>
-                  <span className="tech-tag">LLM/RAG Workflows</span>
                 </div>
                 <div className="empty-state-actions">
-                  <Link to="/projects" className="btn btn-primary btn-lg">
-                    Back to Projects
+                  <Link to="/projects/ai-security" className="btn btn-primary btn-lg">
+                    View AI Security
                   </Link>
-                  <Link to="/about" className="btn btn-outline-primary btn-lg">
-                    Learn More About Me
+                  <Link to="/projects" className="btn btn-outline-primary btn-lg">
+                    Back to Projects
                   </Link>
                 </div>
               </div>

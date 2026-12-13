@@ -26,7 +26,7 @@ const ProjectsOverviewPage = () => {
                 <h1 className="page-title">My Projects</h1>
                 <p className="page-subtitle">
                   <DecryptedText 
-                    text="Security, software, and AI projects with real implementation depth"
+                    text="Security, software, AI, and AI security projects with real implementation depth"
                     speed={60}
                     animateOn="view"
                     delay={500}
@@ -46,7 +46,7 @@ const ProjectsOverviewPage = () => {
               <div className="category-cards-container">
                 <div className="row">
                   {/* Cybersecurity Projects Card */}
-                  <div className="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                  <div className="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
                     <Link to="/projects/cybersecurity" className="category-card">
                       <div className="category-card-content">
                         <div className="category-icon">
@@ -54,8 +54,7 @@ const ProjectsOverviewPage = () => {
                         </div>
                         <h3 className="category-title">Cybersecurity</h3>
                         <p className="category-description">
-                          Penetration testing, home-lab infrastructure, network defense,
-                          and cryptography / PKI implementation projects.
+                          CYBR 512 labs covering Snort IDS, Splunk SIEM triage, and digital forensics.
                         </p>
                         <div className="category-link">
                           View Projects <i className="icon-arrow-right"></i>
@@ -65,7 +64,7 @@ const ProjectsOverviewPage = () => {
                   </div>
 
                   {/* Software Engineering Projects Card */}
-                  <div className="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                  <div className="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
                     <Link to="/projects/software-engineering" className="category-card">
                       <div className="category-card-content">
                         <div className="category-icon">
@@ -84,7 +83,7 @@ const ProjectsOverviewPage = () => {
                   </div>
 
                   {/* AI Projects Card */}
-                  <div className="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                  <div className="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
                     <Link to="/projects/ai" className="category-card">
                       <div className="category-card-content">
                         <div className="category-icon">
@@ -92,8 +91,25 @@ const ProjectsOverviewPage = () => {
                         </div>
                         <h3 className="category-title">AI Projects</h3>
                         <p className="category-description">
-                          Computer vision model training, YOLO fine-tuning, and AI-enabled
-                          security analysis workflows.
+                          Computer vision, spam/sentiment classifiers, malware images, and network anomaly detection.
+                        </p>
+                        <div className="category-link">
+                          View Projects <i className="icon-arrow-right"></i>
+                        </div>
+                      </div>
+                    </Link>
+                  </div>
+
+                  {/* AI Security Projects Card */}
+                  <div className="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <Link to="/projects/ai-security" className="category-card">
+                      <div className="category-card-content">
+                        <div className="category-icon">
+                          <i className="icon-lock"></i>
+                        </div>
+                        <h3 className="category-title">AI Security</h3>
+                        <p className="category-description">
+                          Adversarial ML, generative AI red teaming, SAIF, and model backdoor assessments.
                         </p>
                         <div className="category-link">
                           View Projects <i className="icon-arrow-right"></i>
