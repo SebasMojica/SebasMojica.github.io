@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sebastian Mojica</title>
+    <script>
+      // GitHub Pages SPA fallback: send /path?q#h to /?/path&q#h so index.html can restore it.
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') + '/?/' +
+        l.pathname.slice(1).replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') + l.hash
+      );
+    </script>
+  </head>
+</html>

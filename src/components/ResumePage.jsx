@@ -1,40 +1,18 @@
 import React from 'react';
-import './ResumePage.css';
 
-const ResumePage = () => {
-  return (
-    <div className="resume-page">
-      <section className="resume-hero">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-10 text-center">
-              <h1>Resume</h1>
-              <p>
-                Download the latest 2026 extended resume or preview the web version.
-              </p>
-              <div className="resume-actions">
-                <a
-                  href="/files/Sebastian_Mojica_Resume_2026_Extended.docx"
-                  download
-                  className="btn btn-primary btn-lg"
-                >
-                  <i className="icon-file-download"></i> Download Resume
-                </a>
-                <a
-                  href="/Resume.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline-primary btn-lg"
-                >
-                  View Web Resume
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+const PDF = '/files/Sebastian_Mojica_Resume_2026.pdf';
+
+const ResumePage = () => (
+  <main className="wrap">
+    <p className="prompt">resume</p>
+    <h1>Resume</h1>
+    <div className="row">
+      <a className="btn" href={PDF} download>Download PDF</a>
+      <a className="btn ghost" href="/files/Sebastian_Mojica_Resume_2026_Extended.docx" download>Download extended (.docx)</a>
+      <a className="btn ghost" href={PDF} target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
     </div>
-  );
-};
+    <iframe className="pdf-frame" src={PDF} title="Sebastian Mojica resume (PDF)" />
+  </main>
+);
 
 export default ResumePage;

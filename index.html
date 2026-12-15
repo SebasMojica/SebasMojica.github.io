@@ -3,25 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Sebastian Mojica's Portfolio Website"
-    />
-    <link rel="icon" href="/favicon.ico" />
-    <link
-      rel="apple-touch-icon"
-      href="/logo192.png"
-    />
-    <link rel="manifest" href="/manifest.json" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700"
-      rel="stylesheet"
-    />
-    <title>Sebastian's Website :]</title>
+    <meta name="theme-color" content="#0f0d0b" />
+    <meta name="description" content="Sebastian Mojica: AI security, detection engineering, and software." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f0d0b'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%23d58f57'%3EM%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>Sebastian Mojica</title>
+    <script>
+      // Restores the path that 404.html encoded as /?/path (GitHub Pages SPA fallback).
+      (function (l) {
+        if (l.search[1] === '/') {
+          var d = l.search.slice(1).split('&').map(function (s) { return s.replace(/~and~/g, '&'); }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + d + l.hash);
+        }
+      })(window.location);
+    </script>
   </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+  <body>
+    <noscript>This site needs JavaScript.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
