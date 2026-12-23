@@ -1,11 +1,12 @@
 import React from 'react';
+import DecryptedText from './bits/DecryptedText.jsx';
 
 const PDF = '/files/Sebastian_Mojica_Resume_2026.pdf';
 
 const ResumePage = () => (
   <main className="wrap">
     <p className="prompt">resume</p>
-    <h1>Resume</h1>
+    <h1><DecryptedText text="Resume" animateOn="view" speed={60} /></h1>
     <div className="row">
       <a className="btn" href={PDF} download>Download PDF</a>
       <a className="btn ghost" href="/files/Sebastian_Mojica_Resume_2026_Extended.docx" download>Download extended (.docx)</a>

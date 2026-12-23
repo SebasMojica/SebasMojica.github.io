@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { categories, projects } from '../data/projects.js';
+import DecryptedText from './bits/DecryptedText.jsx';
+import SpotlightCard from './bits/SpotlightCard.jsx';
 
 const Project = ({ p, open }) => (
   <details className="project" id={p.id} open={open || undefined}>
@@ -61,7 +63,7 @@ const WorkPage = () => {
   return (
     <main className="wrap">
       <p className="prompt">work</p>
-      <h1>Projects &amp; labs</h1>
+      <h1><DecryptedText text="Projects & labs" animateOn="view" speed={60} /></h1>
       <p className="lede">
         AI security research, detection engineering, forensics, and the software that got me here. Expand any
         entry for details.
@@ -74,7 +76,9 @@ const WorkPage = () => {
         ))}
       </div>
       {shown.map((p) => (
-        <Project key={p.id} p={p} open={p.id === target} />
+        <SpotlightCard key={p.id} className="sc project-sc" spotlightColor="#d58f57" style={{ '--spotlight-card-surface': 'var(--bg-2)' }}>
+          <Project p={p} open={p.id === target} />
+        </SpotlightCard>
       ))}
     </main>
   );
