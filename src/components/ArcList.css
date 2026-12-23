@@ -1,20 +1,16 @@
 .arc-list {
+  --arc-h: clamp(360px, calc(100vh - 380px), 520px);
   display: flex;
   align-items: center;
-  gap: 56px;
-  padding: 36px;
-  min-height: 360px;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  gap: 48px;
   overflow: hidden;
 }
 
 .arc-list-frame {
   position: relative;
   flex: 0 0 auto;
-  width: 300px;
-  height: 380px;
+  width: clamp(240px, 24vw, 320px);
+  height: var(--arc-h);
   border-radius: 14px;
   overflow: hidden;
   background: rgba(127, 127, 127, 0.12);
@@ -37,8 +33,8 @@
 
 .arc-list-wheel {
   position: relative;
-  flex: 1 1 auto;
-  height: 380px;
+  flex: 0 0 clamp(280px, 28vw, 380px);
+  height: var(--arc-h);
   outline: none;
   user-select: none;
   touch-action: pan-y; /* page keeps scrolling vertically over the list */
@@ -88,14 +84,33 @@
   color: var(--muted);
 }
 
+/* details for the selected item, fills the right-hand side */
+.arc-list-detail {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 40px;
+  border-left: 1px solid var(--line);
+  animation: arc-detail-in 0.35s ease both;
+}
+
+@keyframes arc-detail-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1000px) {
+  .arc-list-detail { display: none; }
+}
+
 @media (max-width: 760px) {
-  .arc-list { flex-direction: column; gap: 24px; padding: 20px; }
-  .arc-list-frame { width: 100%; height: 220px; }
-  .arc-list-wheel { width: 100%; height: 300px; }
+  .arc-list { --arc-h: 300px; flex-direction: column; gap: 24px; }
+  .arc-list-frame { width: 100%; height: 200px; }
+  .arc-list-wheel { flex: none; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .arc-list-layer,
   .arc-list-plate,
   .arc-list-item { transition: none; }
+  .arc-list-detail { animation: none; }
 }

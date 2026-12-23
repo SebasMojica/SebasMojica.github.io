@@ -11,14 +11,16 @@ import './ArcList.css';
 const RADIUS = 210; // px, circle the titles sit on
 const ANGLE_STEP = 0.26; // rad between neighbors
 const HOVER_QUIET_MS = 350; // ignore hover right after wheel/keys so sliding items don't re-select
-const WHEEL_LOCK_MS = 180;
+const WHEEL_STEP = 60; // accumulated wheel delta needed per step (trackpads send many tiny deltas)
+const WHEEL_LOCK_MS = 220;
+const SWALLOW_MS = 450; // after the last step, keep eating wheel events so inertia can't leak to the page
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
-const ArcList = ({ items, className = '', onActivate }) => {
+const ArcList = ({ items, className = '', onActivate, renderDetail }) => {
   const [selected, setSelected] = useState(0);
   const selectedRef = useRef(0);
-  const wheelRef = useRef(null);
+  const rootRef = useRef(null);
   const lastInput = useRef(0);
 
   const select = (i) => {
@@ -27,29 +29,35 @@ const ArcList = ({ items, className = '', onActivate }) => {
     setSelected(next);
   };
 
-  // Native listener: React's onWheel is passive, so preventDefault there is ignored.
+  // Native listener on the whole component (React's onWheel is passive, so preventDefault there
+  // is ignored). Events are swallowed whenever the list can move that way, plus a short tail after
+  // the last step so trackpad inertia doesn't scroll the page. At either end the page scrolls normally.
   useEffect(() => {
-    const el = wheelRef.current;
+    const el = rootRef.current;
     if (!el) return undefined;
-    let locked = false;
-    let timer;
+    let acc = 0;
+    let lockedUntil = 0;
+    let lastEvent = 0;
+    let lastStep = 0;
     const onWheel = (e) => {
-      if (Math.abs(e.deltaY) < 4) return;
+      const now = performance.now();
+      if (now - lastEvent > 200) acc = 0;
+      lastEvent = now;
       const dir = e.deltaY > 0 ? 1 : -1;
-      const next = clamp(selectedRef.current + dir, 0, items.length - 1);
-      if (next === selectedRef.current) return; // at either end: let the page scroll
+      const canMove = clamp(selectedRef.current + dir, 0, items.length - 1) !== selectedRef.current;
+      if (!canMove && now - lastStep > SWALLOW_MS) return; // at an end: let the page scroll
       e.preventDefault();
-      if (locked) return;
-      locked = true;
-      lastInput.current = performance.now();
-      select(next);
-      timer = setTimeout(() => { locked = false; }, WHEEL_LOCK_MS);
+      if (!canMove || now < lockedUntil) return;
+      acc += e.deltaY;
+      if (Math.abs(acc) < WHEEL_STEP) return;
+      acc = 0;
+      lastStep = now;
+      lockedUntil = now + WHEEL_LOCK_MS;
+      lastInput.current = now;
+      select(selectedRef.current + dir);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
-    return () => {
-      el.removeEventListener('wheel', onWheel);
-      clearTimeout(timer);
-    };
+    return () => el.removeEventListener('wheel', onWheel);
   }, [items.length]);
 
   const onKeyDown = (e) => {
@@ -91,7 +99,7 @@ const ArcList = ({ items, className = '', onActivate }) => {
   };
 
   return (
-    <div className={`arc-list ${className}`}>
+    <div ref={rootRef} className={`arc-list ${className}`}>
       <div className="arc-list-frame" aria-hidden="true">
         {items.map((item, i) => (
           <div key={item.id ?? i} className="arc-list-layer" style={{ opacity: i === selected ? 1 : 0 }}>
@@ -110,7 +118,6 @@ const ArcList = ({ items, className = '', onActivate }) => {
       </div>
 
       <nav
-        ref={wheelRef}
         className="arc-list-wheel"
         aria-label="Categories"
         tabIndex={0}
@@ -141,6 +148,12 @@ const ArcList = ({ items, className = '', onActivate }) => {
           );
         })}
       </nav>
+
+      {renderDetail && (
+        <div key={items[selected]?.id} className="arc-list-detail" aria-live="polite">
+          {renderDetail(items[selected])}
+        </div>
+      )}
     </div>
   );
 };

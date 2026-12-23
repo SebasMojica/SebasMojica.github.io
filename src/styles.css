@@ -157,3 +157,16 @@ dl.skills dd { margin: 0; color: var(--muted); }
 .category-tile-label { margin-top: 14px; font-weight: 600; font-size: 1.05rem; }
 .category-tile-count { margin-top: 4px; font: .75rem var(--mono); color: var(--muted); }
 .cat-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font: .85rem var(--mono); }
+
+/* work browser: one-screen layout */
+main.work-browser { padding: 40px 0 56px; }
+.work-head { margin-bottom: 28px; }
+.work-head .prompt { margin-bottom: 8px; }
+.work-head h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: .25em; }
+.work-head .lede { margin: 0; font-size: 1rem; }
+.detail-kicker { font: .75rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+.detail-blurb { font-size: 1.15rem; line-height: 1.5; margin: 0 0 22px; max-width: 34ch; }
+.detail-list { list-style: none; margin: 0 0 28px; padding: 0; color: var(--muted); font-size: .92rem; }
+.detail-list li { padding: 7px 0; border-top: 1px solid var(--line); }
+.detail-list li:last-child { border-bottom: 1px solid var(--line); }
+.detail-list .more { font-family: var(--mono); font-size: .8rem; }

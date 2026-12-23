@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { categories, projects } from '../data/projects.js';
 import ArcList from './ArcList.jsx';
 import CategoryTile from './CategoryTile.jsx';
@@ -30,16 +30,32 @@ const WorkPage = () => {
 
   if (legacy) return <Navigate to={`/work/${legacy.category}#${legacy.id}`} replace />;
 
+  const detail = (item) => {
+    const list = projects.filter((p) => p.category === item.id);
+    const cat = categories.find((c) => c.id === item.id);
+    return (
+      <>
+        <p className="detail-kicker">{item.sub}</p>
+        <p className="detail-blurb">{cat.blurb}</p>
+        <ul className="detail-list">
+          {list.slice(0, 4).map((p) => (
+            <li key={p.id}>{p.title}</li>
+          ))}
+          {list.length > 4 && <li className="more">+ {list.length - 4} more</li>}
+        </ul>
+        <Link className="btn" to={item.href}>Open {item.title} →</Link>
+      </>
+    );
+  };
+
   return (
-    <main className="wrap">
-      <p className="prompt">work</p>
-      <h1><DecryptedText text="Projects & labs" animateOn="view" speed={60} /></h1>
-      <p className="lede">
-        Scroll through the categories, then open one to see its projects.
-      </p>
-      <div style={{ marginTop: 36 }}>
-        <ArcList items={items} onActivate={(item) => navigate(item.href)} />
+    <main className="wrap work-browser">
+      <div className="work-head">
+        <p className="prompt">work</p>
+        <h1><DecryptedText text="Projects & labs" animateOn="view" speed={60} /></h1>
+        <p className="lede">Scroll the categories, then open one to see its projects.</p>
       </div>
+      <ArcList items={items} onActivate={(item) => navigate(item.href)} renderDetail={detail} />
     </main>
   );
 };
