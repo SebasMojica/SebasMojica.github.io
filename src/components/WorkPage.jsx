@@ -58,7 +58,7 @@ const WorkPage = () => {
     <main className="wrap work-browser">
       <div className="work-head">
         <p className="prompt">work</p>
-        <h1><DecryptedText text="Projects & labs" animateOn="view" speed={60} /></h1>
+        <h1><DecryptedText text="Projects & labs" animateOn="view" /></h1>
         <p className="lede">Scroll the categories, then open one to see its projects.</p>
       </div>
       <ArcList items={items} onActivate={(item) => navigate(item.href)} renderDetail={detail} />

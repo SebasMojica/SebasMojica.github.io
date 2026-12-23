@@ -27,7 +27,7 @@ const CategoryPage = () => {
       <p className="prompt">
         <Link to="/work">work</Link>/{cat.id}
       </p>
-      <h1><DecryptedText key={cat.id} text={cat.label} animateOn="view" speed={60} /></h1>
+      <h1><DecryptedText key={cat.id} text={cat.label} animateOn="view" /></h1>
       <p className="lede">{cat.blurb} Expand any entry for details.</p>
       <div style={{ marginTop: 32 }}>
         {items.map((p) => (

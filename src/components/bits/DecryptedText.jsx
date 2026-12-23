@@ -6,7 +6,7 @@ const sanitizeForPlaceholder = value => value.replace(/[^\s]/g, ' ');
 
 const DecryptedText = ({
   text = '',
-  speed = 50,
+  duration = 300, // total ms for the whole reveal, however long the text is
   animateOn = 'load',
   delay = 0,
   className = '',
@@ -105,7 +105,7 @@ const DecryptedText = ({
           .join('');
 
         setOutput(nextValue);
-      }, Math.max(speed, 16));
+      }, Math.max(duration / (characters.length + 1), 16));
     };
 
     timeoutRef.current = window.setTimeout(startAnimation, Math.max(delay, 0));
@@ -121,7 +121,7 @@ const DecryptedText = ({
       }
       setIsScrambling(false);
     };
-  }, [hasStarted, characters, text, speed, delay]);
+  }, [hasStarted, characters, text, duration, delay]);
 
   const classes = [
     'decrypted-text',
