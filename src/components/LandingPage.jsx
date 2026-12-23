@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects.js';
 import FaultyTerminal from './bits/FaultyTerminal.jsx';
-import GlitchText from './bits/GlitchText.jsx';
 import ScrollReveal from './bits/ScrollReveal.jsx';
 import SpotlightCard from './bits/SpotlightCard.jsx';
 import useFancy from './useFancy.js';
@@ -28,9 +27,7 @@ const LandingPage = () => {
         <div className="wrap hero-body">
           <p className="eyebrow">AI Security · Detection Engineering</p>
           <h1>
-            <GlitchText trigger="hover" speed={0.6} intensity={0.5} className="hero-glitch">
-              Sebastian Mojica
-            </GlitchText>
+            Sebastian Mojica
           </h1>
           <p className="hero-role">Cybersecurity engineer building and breaking AI-driven security systems.</p>
           <p className="hero-sub">
