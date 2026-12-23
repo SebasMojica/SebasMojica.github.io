@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ArcList.css';
 
@@ -6,96 +6,131 @@ import './ArcList.css';
 // beside a crossfading image panel. Not their code — same concept, own trig.
 //
 // items: [{ id, title, sub?, href?, image?, tile? }]  (image = url, tile = React node fallback)
-// Touch: the page keeps vertical scrolling over the list (touch-action: pan-y), so on phones a tap
-// selects an item and a second tap opens it; there is no swipe.
+//
+// Motion: `target` (where the list wants to be) follows the wheel continuously and snaps to a whole
+// item when the wheel goes idle; `pos` chases `target` every frame. Item transforms are written
+// straight to the DOM from the animation loop, so React only re-renders when the selected item changes.
+// Touch: the page keeps vertical scrolling over the list; tap selects, a second tap opens.
 const RADIUS = 210; // px, circle the titles sit on
 const ANGLE_STEP = 0.26; // rad between neighbors
+const WHEEL_PX_PER_STEP = 100; // one mouse-wheel notch moves one item
+const SNAP_IDLE_MS = 110; // snap to the nearest item this long after the last wheel event
+const SMOOTHING = 14; // higher = snappier follow
 const HOVER_QUIET_MS = 350; // ignore hover right after wheel/keys so sliding items don't re-select
-const WHEEL_STEP = 60; // accumulated wheel delta needed per step (trackpads send many tiny deltas)
-const WHEEL_LOCK_MS = 220;
-const SWALLOW_MS = 450; // after the last step, keep eating wheel events so inertia can't leak to the page
+const SWALLOW_MS = 450; // after moving, keep eating wheel events so inertia can't leak to the page
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
 const ArcList = ({ items, className = '', onActivate, renderDetail }) => {
+  const last = items.length - 1;
   const [selected, setSelected] = useState(0);
-  const selectedRef = useRef(0);
   const rootRef = useRef(null);
+  const itemRefs = useRef([]);
+  const pos = useRef(0);
+  const target = useRef(0);
+  const raf = useRef(0);
+  const frameTime = useRef(0);
+  const snapTimer = useRef(0);
   const lastInput = useRef(0);
+  const reduceMotion = useRef(false);
 
-  const select = (i) => {
-    const next = clamp(i, 0, items.length - 1);
-    selectedRef.current = next;
-    setSelected(next);
-  };
+  const place = useCallback(() => {
+    itemRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const d = i - pos.current;
+      const theta = d * ANGLE_STEP;
+      const x = -RADIUS * (1 - Math.cos(theta));
+      const y = RADIUS * Math.sin(theta);
+      const scale = Math.max(1 - Math.abs(d) * 0.08, 0.6);
+      const opacity = Math.max(1 - Math.abs(d) * 0.3, 0);
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) translateY(-50%) rotate(${theta}rad) scale(${scale})`;
+      el.style.opacity = opacity;
+      el.style.pointerEvents = opacity < 0.05 ? 'none' : '';
+    });
+  }, []);
 
-  // Native listener on the whole component (React's onWheel is passive, so preventDefault there
-  // is ignored). Events are swallowed whenever the list can move that way, plus a short tail after
-  // the last step so trackpad inertia doesn't scroll the page. At either end the page scrolls normally.
+  // keep the DOM in sync after any React render (React no longer owns transform/opacity)
+  useLayoutEffect(() => { place(); });
+
+  const step = useCallback((now) => {
+    const dt = Math.min((now - frameTime.current) / 1000, 0.05);
+    frameTime.current = now;
+    const k = reduceMotion.current ? 1 : 1 - Math.exp(-dt * SMOOTHING);
+    pos.current += (target.current - pos.current) * k;
+    if (Math.abs(target.current - pos.current) < 0.002) pos.current = target.current;
+    place();
+    raf.current = pos.current === target.current ? 0 : requestAnimationFrame(step);
+  }, [place]);
+
+  const moveTo = useCallback((value) => {
+    target.current = clamp(value, 0, last);
+    setSelected(Math.round(target.current));
+    if (!raf.current) {
+      frameTime.current = performance.now();
+      raf.current = requestAnimationFrame(step);
+    }
+  }, [last, step]);
+
+  useEffect(() => {
+    reduceMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return () => {
+      cancelAnimationFrame(raf.current);
+      clearTimeout(snapTimer.current);
+      raf.current = 0;
+    };
+  }, []);
+
+  // Native listener on the whole component (React's onWheel is passive, so preventDefault there is
+  // ignored). Events are swallowed whenever the list can move that way, plus a short tail after the
+  // last movement so trackpad inertia doesn't scroll the page. At either end the page scrolls normally.
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return undefined;
-    let acc = 0;
-    let lockedUntil = 0;
-    let lastEvent = 0;
-    let lastStep = 0;
+    let lastMove = 0;
     const onWheel = (e) => {
+      const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+      if (!dy) return;
       const now = performance.now();
-      if (now - lastEvent > 200) acc = 0;
-      lastEvent = now;
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const canMove = clamp(selectedRef.current + dir, 0, items.length - 1) !== selectedRef.current;
-      if (!canMove && now - lastStep > SWALLOW_MS) return; // at an end: let the page scroll
+      const atEnd = (dy > 0 && target.current >= last) || (dy < 0 && target.current <= 0);
+      if (atEnd && now - lastMove > SWALLOW_MS) return; // let the page scroll
       e.preventDefault();
-      if (!canMove || now < lockedUntil) return;
-      acc += e.deltaY;
-      if (Math.abs(acc) < WHEEL_STEP) return;
-      acc = 0;
-      lastStep = now;
-      lockedUntil = now + WHEEL_LOCK_MS;
-      lastInput.current = now;
-      select(selectedRef.current + dir);
+      if (atEnd) return;
+      lastMove = lastInput.current = now;
+      moveTo(target.current + dy / WHEEL_PX_PER_STEP);
+      clearTimeout(snapTimer.current);
+      snapTimer.current = setTimeout(() => moveTo(Math.round(target.current)), SNAP_IDLE_MS);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
-  }, [items.length]);
+  }, [last, moveTo]);
 
   const onKeyDown = (e) => {
-    const keys = { ArrowDown: selected + 1, ArrowUp: selected - 1, Home: 0, End: items.length - 1 };
+    const cur = Math.round(target.current);
+    const keys = { ArrowDown: cur + 1, ArrowUp: cur - 1, Home: 0, End: last };
     if (e.key in keys) {
       e.preventDefault();
       lastInput.current = performance.now();
-      select(keys[e.key]);
+      moveTo(keys[e.key]);
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      onActivate?.(items[selected]);
+      onActivate?.(items[cur]);
     }
   };
-
-  const positioned = useMemo(() => items.map((item, i) => {
-    const d = i - selected;
-    const theta = d * ANGLE_STEP;
-    const x = -RADIUS * (1 - Math.cos(theta));
-    const y = RADIUS * Math.sin(theta);
-    const scale = Math.max(1 - Math.abs(d) * 0.08, 0.6);
-    const opacity = Math.max(1 - Math.abs(d) * 0.3, 0);
-    return { ...item, i, theta, x, y, scale, opacity };
-  }), [items, selected]);
 
   const onItemMove = (e, i) => {
     if (e.pointerType !== 'mouse') return;
     if (!e.movementX && !e.movementY) return; // synthetic move fired by layout shift
     if (performance.now() - lastInput.current < HOVER_QUIET_MS) return;
-    if (i !== selectedRef.current) select(i);
+    if (i !== Math.round(target.current)) moveTo(i);
   };
 
-  const onItemClick = (e, item) => {
-    if (item.i !== selected) {
+  const onItemClick = (e, i) => {
+    if (i !== selected) {
       e.preventDefault(); // first tap/click only selects (touch has no hover)
-      select(item.i);
+      moveTo(i);
       return;
     }
-    if (!item.href) onActivate?.(item);
+    if (!items[i].href) onActivate?.(items[i]);
   };
 
   return (
@@ -117,30 +152,21 @@ const ArcList = ({ items, className = '', onActivate, renderDetail }) => {
         ))}
       </div>
 
-      <nav
-        className="arc-list-wheel"
-        aria-label="Categories"
-        tabIndex={0}
-        onKeyDown={onKeyDown}
-      >
-        {positioned.map((item) => {
-          const active = item.i === selected;
+      <nav className="arc-list-wheel" aria-label="Categories" tabIndex={0} onKeyDown={onKeyDown}>
+        {items.map((item, i) => {
+          const active = i === selected;
           const Tag = item.href ? Link : 'button';
           const props = item.href ? { to: item.href } : { type: 'button' };
           return (
             <Tag
-              key={item.id ?? item.i}
+              key={item.id ?? i}
               {...props}
+              ref={(el) => { itemRefs.current[i] = el; }}
               tabIndex={-1}
               aria-current={active ? 'true' : undefined}
               className={`arc-list-item${active ? ' is-active' : ''}`}
-              style={{
-                transform: `translate3d(${item.x}px, ${item.y}px, 0) translateY(-50%) rotate(${item.theta}rad) scale(${item.scale})`,
-                opacity: item.opacity,
-                pointerEvents: item.opacity < 0.05 ? 'none' : undefined,
-              }}
-              onPointerMove={(e) => onItemMove(e, item.i)}
-              onClick={(e) => onItemClick(e, item)}
+              onPointerMove={(e) => onItemMove(e, i)}
+              onClick={(e) => onItemClick(e, i)}
             >
               <span className="arc-list-title">{item.title}</span>
               {item.sub && <span className="arc-list-sub">{item.sub}</span>}

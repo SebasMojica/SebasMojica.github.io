@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { categories, projects } from '../data/projects.js';
 import ArcList from './ArcList.jsx';
@@ -8,6 +8,12 @@ import DecryptedText from './bits/DecryptedText.jsx';
 const WorkPage = () => {
   const { hash } = useLocation();
   const navigate = useNavigate();
+
+  // Lock this page to the viewport so there is nothing to scroll (see .fit-screen in styles.css).
+  useEffect(() => {
+    document.documentElement.classList.add('fit-screen');
+    return () => document.documentElement.classList.remove('fit-screen');
+  }, []);
 
   // Old links like /work#spam-backdoor now live on their category page.
   const legacy = projects.find((p) => p.id === hash.slice(1));
@@ -38,10 +44,10 @@ const WorkPage = () => {
         <p className="detail-kicker">{item.sub}</p>
         <p className="detail-blurb">{cat.blurb}</p>
         <ul className="detail-list">
-          {list.slice(0, 4).map((p) => (
+          {list.slice(0, 3).map((p) => (
             <li key={p.id}>{p.title}</li>
           ))}
-          {list.length > 4 && <li className="more">+ {list.length - 4} more</li>}
+          {list.length > 3 && <li className="more">+ {list.length - 3} more</li>}
         </ul>
         <Link className="btn" to={item.href}>Open {item.title} →</Link>
       </>
