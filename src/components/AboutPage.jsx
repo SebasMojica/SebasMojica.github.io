@@ -1,5 +1,4 @@
 import React from 'react';
-import DecryptedText from './bits/DecryptedText.jsx';
 import { Link } from 'react-router-dom';
 
 // Content from the 2026 resume.
@@ -42,7 +41,7 @@ const AboutPage = () => (
     <div className="about-top">
       <img className="portrait" src="/images/sebas-taking-a-pic.webp" alt="Sebastian Mojica" />
       <div>
-        <h1><DecryptedText text="Hi, I'm Sebastian." animateOn="view" /></h1>
+        <h1>Hi, I'm Sebastian.</h1>
         <p className="lede">
           I work across the attack-and-defend cycle: mapping attack surfaces and exploiting services, building
           detection pipelines, and reconstructing incidents through disk forensics.

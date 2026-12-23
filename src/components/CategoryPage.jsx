@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { categories, projects } from '../data/projects.js';
-import DecryptedText from './bits/DecryptedText.jsx';
 import SpotlightCard from './bits/SpotlightCard.jsx';
 import Project from './Project.jsx';
 
@@ -27,7 +26,7 @@ const CategoryPage = () => {
       <p className="prompt">
         <Link to="/work">work</Link>/{cat.id}
       </p>
-      <h1><DecryptedText key={cat.id} text={cat.label} animateOn="view" /></h1>
+      <h1>{cat.label}</h1>
       <p className="lede">{cat.blurb} Expand any entry for details.</p>
       <div style={{ marginTop: 32 }}>
         {items.map((p) => (

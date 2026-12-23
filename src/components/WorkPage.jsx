@@ -3,7 +3,6 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { categories, projects } from '../data/projects.js';
 import ArcList from './ArcList.jsx';
 import CategoryTile from './CategoryTile.jsx';
-import DecryptedText from './bits/DecryptedText.jsx';
 
 const WorkPage = () => {
   const { hash } = useLocation();
@@ -58,7 +57,7 @@ const WorkPage = () => {
     <main className="wrap work-browser">
       <div className="work-head">
         <p className="prompt">work</p>
-        <h1><DecryptedText text="Projects & labs" animateOn="view" /></h1>
+        <h1>Projects & labs</h1>
         <p className="lede">Scroll the categories, then open one to see its projects.</p>
       </div>
       <ArcList items={items} onActivate={(item) => navigate(item.href)} renderDetail={detail} />
