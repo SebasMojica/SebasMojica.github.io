@@ -42,7 +42,7 @@ const LandingPage = () => {
         <div className="grid">
           {projects.filter((p) => p.featured).map((p) => (
             <SpotlightCard key={p.id} className="sc" spotlightColor="#d58f57" style={{ '--spotlight-card-surface': 'var(--bg-2)' }}>
-              <Link to={`/work#${p.id}`} className="sc-link">
+              <Link to={`/work/${p.category}#${p.id}`} className="sc-link">
                 <div className="meta">{p.category}</div>
                 <h3>{p.title}</h3>
                 <p>{p.blurb}</p>

@@ -147,3 +147,13 @@ dl.skills dd { margin: 0; color: var(--muted); }
 .sc-link .meta { font: .75rem var(--mono); color: var(--accent); margin-bottom: 8px; }
 .project-sc { margin-bottom: 14px; }
 .project-sc .project { background: none; border: 0; margin: 0; }
+
+/* category tiles + category page */
+.category-tile { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); }
+.category-tile-field { position: absolute; inset: 0; margin: 0; padding: 10px; overflow: hidden; font: .7rem/1.35 var(--mono); color: var(--accent); opacity: .2;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 15%, transparent 75%); mask-image: radial-gradient(circle at 50% 50%, #000 15%, transparent 75%); }
+.category-tile-body { position: relative; text-align: center; }
+.category-tile-mark { font: 700 3.4rem/1 var(--mono); color: var(--accent); letter-spacing: -.04em; }
+.category-tile-label { margin-top: 14px; font-weight: 600; font-size: 1.05rem; }
+.category-tile-count { margin-top: 4px; font: .75rem var(--mono); color: var(--muted); }
+.cat-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font: .85rem var(--mono); }

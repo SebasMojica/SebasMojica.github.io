@@ -1,9 +1,25 @@
+// Set `image: '/images/...'` on a category to replace its generated tile with a real picture.
 export const categories = [
-  { id: 'all', label: 'All' },
-  { id: 'ai-security', label: 'AI Security' },
-  { id: 'cyber', label: 'Cybersecurity' },
-  { id: 'ai', label: 'AI / ML' },
-  { id: 'software', label: 'Software' },
+  {
+    id: 'ai-security',
+    label: 'AI Security',
+    blurb: 'Adversarial ML, generative AI red teaming, and agentic security tooling.',
+  },
+  {
+    id: 'cyber',
+    label: 'Cybersecurity',
+    blurb: 'Detection engineering, SIEM, pentesting, and digital forensics labs.',
+  },
+  {
+    id: 'ai',
+    label: 'AI / ML',
+    blurb: 'Computer vision and classical ML for security and everyday problems.',
+  },
+  {
+    id: 'software',
+    label: 'Software',
+    blurb: 'Object-oriented design, simulations, and test-driven development.',
+  },
 ];
 
 // sections: [{ h, p?, list? }]. First entry in each category is shown first on the Work page.
